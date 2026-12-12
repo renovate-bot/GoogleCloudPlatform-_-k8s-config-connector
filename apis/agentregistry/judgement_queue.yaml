@@ -134,3 +134,36 @@ entries:
     status: resolved
     resolution: edited
     note: replaced ProjectRef and Location with inlined *parent.ProjectAndLocationRef
+  - kind: AgentRegistrySkillRevision
+    group: agentregistry.cnrm.cloud.google.com
+    reason: untriaged-bulk-generation
+    detail: spec was generated from proto definition; verify refs, omissions, and KRM conventions
+    status: open
+  - kind: AgentRegistrySkillRevision
+    group: agentregistry.cnrm.cloud.google.com
+    reason: identity-root-unknown
+    detail: pattern "projects/{project}/locations/{location}/skills/{skill}/revisions/{revision}" contains ancestor segment(s) skills/{skill} with no matching reference or field on AgentRegistrySkillRevisionSpec
+    status: open
+  - kind: AgentRegistrySkillRevision
+    group: agentregistry.cnrm.cloud.google.com
+    reason: verify-resource-docs-link
+    detail: 'none of these loaded as a page ending in /v1/projects.locations.skills.revisions: https://docs.cloud.google.com/agent-registry/overview/docs/reference/rest/v1/projects.locations.skills.revisions'
+    status: open
+  - kind: AgentRegistrySkillRevision
+    group: agentregistry.cnrm.cloud.google.com
+    field: .spec.gcsSource.uri
+    reason: reference-not-representable
+    detail: 'gcs-path-decomposable-as-bucketref-plus-path: names another resource, but KCC cannot express it as a reference today, so it stays a string'
+    status: open
+  - kind: AgentRegistrySkillRevision
+    group: agentregistry.cnrm.cloud.google.com
+    field: .spec.location
+    reason: location-or-parent-ref
+    detail: the parent is projects/{project}/locations/{location}/skills/{skill}, which already names the location; a reference to it could replace location and the root reference
+    status: open
+  - kind: AgentRegistrySkillRevision
+    group: agentregistry.cnrm.cloud.google.com
+    field: .spec.skillRef
+    reason: parent-ref-guessed
+    detail: emitted as a reference to AgentRegistrySkillRef, read from the skills segment of projects/{project}/locations/{location}/skills/{skill}/revisions/{revision}; the field name comes from the pattern rather than the proto, so confirm both the name and the target
+    status: open
