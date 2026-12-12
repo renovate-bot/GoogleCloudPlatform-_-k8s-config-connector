@@ -233,6 +233,60 @@ func AgentRegistrySkillObservedState_ToProto(mapCtx *direct.MapContext, in *krm.
 	out.UpdateTime = direct.StringTimestamp_ToProto(mapCtx, in.UpdateTime)
 	return out
 }
+func AgentRegistrySkillRevisionObservedState_FromProto(mapCtx *direct.MapContext, in *pb.SkillRevision) *krm.AgentRegistrySkillRevisionObservedState {
+	if in == nil {
+		return nil
+	}
+	out := &krm.AgentRegistrySkillRevisionObservedState{}
+	// MISSING: Name
+	out.State = direct.Enum_FromProto(mapCtx, in.GetState())
+	out.Sha256Hash = direct.LazyPtr(in.GetSha256Hash())
+	out.Frontmatter = FrontmatterObservedState_FromProto(mapCtx, in.GetFrontmatter())
+	out.CreateTime = direct.StringTimestamp_FromProto(mapCtx, in.GetCreateTime())
+	out.SizeBytes = direct.LazyPtr(in.GetSizeBytes())
+	out.Uid = direct.LazyPtr(in.GetUid())
+	out.ScanResult = SkillRevision_ScanResultObservedState_FromProto(mapCtx, in.GetScanResult())
+	return out
+}
+func AgentRegistrySkillRevisionObservedState_ToProto(mapCtx *direct.MapContext, in *krm.AgentRegistrySkillRevisionObservedState) *pb.SkillRevision {
+	if in == nil {
+		return nil
+	}
+	out := &pb.SkillRevision{}
+	// MISSING: Name
+	out.State = direct.Enum_ToProto[pb.SkillRevision_State](mapCtx, in.State)
+	out.Sha256Hash = direct.ValueOf(in.Sha256Hash)
+	out.Frontmatter = FrontmatterObservedState_ToProto(mapCtx, in.Frontmatter)
+	out.CreateTime = direct.StringTimestamp_ToProto(mapCtx, in.CreateTime)
+	out.SizeBytes = direct.ValueOf(in.SizeBytes)
+	out.Uid = direct.ValueOf(in.Uid)
+	out.ScanResult = SkillRevision_ScanResultObservedState_ToProto(mapCtx, in.ScanResult)
+	return out
+}
+func AgentRegistrySkillRevisionSpec_FromProto(mapCtx *direct.MapContext, in *pb.SkillRevision) *krm.AgentRegistrySkillRevisionSpec {
+	if in == nil {
+		return nil
+	}
+	out := &krm.AgentRegistrySkillRevisionSpec{}
+	out.GCSSource = GCSSource_FromProto(mapCtx, in.GetGcsSource())
+	out.ArchiveUploadSource = ArchiveUploadSource_FromProto(mapCtx, in.GetArchiveUploadSource())
+	// MISSING: Name
+	return out
+}
+func AgentRegistrySkillRevisionSpec_ToProto(mapCtx *direct.MapContext, in *krm.AgentRegistrySkillRevisionSpec) *pb.SkillRevision {
+	if in == nil {
+		return nil
+	}
+	out := &pb.SkillRevision{}
+	if oneof := GCSSource_ToProto(mapCtx, in.GCSSource); oneof != nil {
+		out.Source = &pb.SkillRevision_GcsSource{GcsSource: oneof}
+	}
+	if oneof := ArchiveUploadSource_ToProto(mapCtx, in.ArchiveUploadSource); oneof != nil {
+		out.Source = &pb.SkillRevision_ArchiveUploadSource{ArchiveUploadSource: oneof}
+	}
+	// MISSING: Name
+	return out
+}
 func AgentRegistrySkillSpec_FromProto(mapCtx *direct.MapContext, in *pb.Skill) *krm.AgentRegistrySkillSpec {
 	if in == nil {
 		return nil
@@ -461,5 +515,27 @@ func SkillRevision_ToProto(mapCtx *direct.MapContext, in *krm.SkillRevision) *pb
 	// MISSING: SizeBytes
 	// MISSING: Uid
 	// MISSING: ScanResult
+	return out
+}
+func SkillRevision_ScanResultObservedState_FromProto(mapCtx *direct.MapContext, in *pb.SkillRevision_ScanResult) *krm.SkillRevision_ScanResultObservedState {
+	if in == nil {
+		return nil
+	}
+	out := &krm.SkillRevision_ScanResultObservedState{}
+	out.ScanState = direct.Enum_FromProto(mapCtx, in.GetScanState())
+	out.ScanTime = direct.StringTimestamp_FromProto(mapCtx, in.GetScanTime())
+	out.ErrorMessage = direct.LazyPtr(in.GetErrorMessage())
+	out.Findings = in.Findings
+	return out
+}
+func SkillRevision_ScanResultObservedState_ToProto(mapCtx *direct.MapContext, in *krm.SkillRevision_ScanResultObservedState) *pb.SkillRevision_ScanResult {
+	if in == nil {
+		return nil
+	}
+	out := &pb.SkillRevision_ScanResult{}
+	out.ScanState = direct.Enum_ToProto[pb.SkillRevision_ScanResult_ScanState](mapCtx, in.ScanState)
+	out.ScanTime = direct.StringTimestamp_ToProto(mapCtx, in.ScanTime)
+	out.ErrorMessage = direct.ValueOf(in.ErrorMessage)
+	out.Findings = in.Findings
 	return out
 }
