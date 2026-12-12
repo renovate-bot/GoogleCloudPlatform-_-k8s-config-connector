@@ -539,6 +539,44 @@ func MaintenanceScheduleObservedState_ToProto(mapCtx *direct.MapContext, in *krm
 	out.EndTime = direct.StringTimestamp_ToProto(mapCtx, in.EndTime)
 	return out
 }
+func MemorystoreAuthTokenObservedState_FromProto(mapCtx *direct.MapContext, in *memorystorepb.AuthToken) *krmmemorystorev1alpha1.MemorystoreAuthTokenObservedState {
+	if in == nil {
+		return nil
+	}
+	out := &krmmemorystorev1alpha1.MemorystoreAuthTokenObservedState{}
+	// MISSING: Name
+	out.Token = direct.LazyPtr(in.GetToken())
+	out.CreateTime = direct.StringTimestamp_FromProto(mapCtx, in.GetCreateTime())
+	out.State = direct.Enum_FromProto(mapCtx, in.GetState())
+	return out
+}
+func MemorystoreAuthTokenObservedState_ToProto(mapCtx *direct.MapContext, in *krmmemorystorev1alpha1.MemorystoreAuthTokenObservedState) *memorystorepb.AuthToken {
+	if in == nil {
+		return nil
+	}
+	out := &memorystorepb.AuthToken{}
+	// MISSING: Name
+	out.Token = direct.ValueOf(in.Token)
+	out.CreateTime = direct.StringTimestamp_ToProto(mapCtx, in.CreateTime)
+	out.State = direct.Enum_ToProto[memorystorepb.AuthToken_State](mapCtx, in.State)
+	return out
+}
+func MemorystoreAuthTokenSpec_FromProto(mapCtx *direct.MapContext, in *memorystorepb.AuthToken) *krmmemorystorev1alpha1.MemorystoreAuthTokenSpec {
+	if in == nil {
+		return nil
+	}
+	out := &krmmemorystorev1alpha1.MemorystoreAuthTokenSpec{}
+	// MISSING: Name
+	return out
+}
+func MemorystoreAuthTokenSpec_ToProto(mapCtx *direct.MapContext, in *krmmemorystorev1alpha1.MemorystoreAuthTokenSpec) *memorystorepb.AuthToken {
+	if in == nil {
+		return nil
+	}
+	out := &memorystorepb.AuthToken{}
+	// MISSING: Name
+	return out
+}
 
 /* found existing non-generated mapping function "MemorystoreInstanceEndpointObservedState_FromProto", skipping
 func MemorystoreInstanceEndpointObservedState_FromProto(mapCtx *direct.MapContext, in *memorystorepb.Instance) *krmmemorystorev1alpha1.MemorystoreInstanceEndpointObservedState {

@@ -19,6 +19,7 @@
 // proto.service: google.cloud.memorystore.v1
 // resource: MemorystoreACLPolicy:AclPolicy
 // resource: MemorystoreTokenAuthUser:TokenAuthUser
+// resource: MemorystoreAuthToken:AuthToken
 
 package v1alpha1
 
@@ -57,6 +58,16 @@ type AclRule struct {
 	// +required
 	Rule *string `json:"rule,omitempty"`
 }
+
+/* found existing non-generated go type with proto tag "google.cloud.memorystore.v1.AuthToken", skipping
+
+// +kcc:proto=google.cloud.memorystore.v1.AuthToken
+type AuthToken struct {
+	// Identifier. Name of the auth token.
+	// +kcc:proto:field=google.cloud.memorystore.v1.AuthToken.name
+	Name *string `json:"name,omitempty"`
+}
+*/
 
 /* unreachable type InstanceAclPolicyAttachment
 // +kcc:proto=google.cloud.memorystore.v1.InstanceAclPolicyAttachment
@@ -122,6 +133,24 @@ type AclPolicyRevisionStatusObservedState struct {
 	// +kcc:proto:field=google.cloud.memorystore.v1.AclPolicyRevisionStatus.error_message
 	ErrorMessage *string `json:"errorMessage,omitempty"`
 }
+
+/* found existing non-generated go type with proto tag "google.cloud.memorystore.v1.AuthToken", skipping
+
+// +kcc:observedstate:proto=google.cloud.memorystore.v1.AuthToken
+type AuthTokenObservedState struct {
+	// Output only. The auth token.
+	// +kcc:proto:field=google.cloud.memorystore.v1.AuthToken.token
+	Token *string `json:"token,omitempty"`
+
+	// Output only. Create time of the auth token.
+	// +kcc:proto:field=google.cloud.memorystore.v1.AuthToken.create_time
+	CreateTime *string `json:"createTime,omitempty"`
+
+	// Output only. The state of the auth token.
+	// +kcc:proto:field=google.cloud.memorystore.v1.AuthToken.state
+	State *string `json:"state,omitempty"`
+}
+*/
 
 // +kcc:observedstate:proto=google.cloud.memorystore.v1.InstanceAclPolicyAttachment
 type InstanceAclPolicyAttachmentObservedState struct {
