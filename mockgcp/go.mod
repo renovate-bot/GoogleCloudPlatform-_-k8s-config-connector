@@ -116,7 +116,7 @@ require (
 	cloud.google.com/go/workflows v1.19.0
 	cloud.google.com/go/workloadmanager v1.1.0
 	cloud.google.com/go/workstations v1.1.6
-	github.com/GoogleCloudPlatform/k8s-config-connector v1.129.2
+	github.com/GoogleCloudPlatform/k8s-config-connector v1.163.0
 	github.com/golang/protobuf v1.5.4
 	github.com/google/uuid v1.6.0
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.27.2
