@@ -14,14 +14,11 @@
 
 // API sources for AgentRegistrySkillRevision, recorded by generate-types:
 // +kcc:source:proto=https://github.com/googleapis/googleapis/blob/25fb8ea2d4bfa8fd41e24b28029e34a4adc35db0/google/cloud/agentregistry/v1/skill.proto
-// +kcc:source:service-docs=https://docs.cloud.google.com/agent-registry/overview
-// +kcc:guess=source-link reason=verify-resource-docs-link
-// +kcc:source:resource-docs=https://docs.cloud.google.com/agent-registry/overview/docs/reference/rest/v1/projects.locations.skills.revisions
+// +kcc:source:service-docs=https://cloud.google.com/gemini-enterprise-agent-platform/govern/agent-registry
 
 package v1alpha1
 
 import (
-	refsv1beta1 "github.com/GoogleCloudPlatform/k8s-config-connector/apis/refs/v1beta1"
 	"github.com/GoogleCloudPlatform/k8s-config-connector/pkg/apis/k8s/v1alpha1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
@@ -30,15 +27,10 @@ import (
 // +kcc:spec:proto=google.cloud.agentregistry.v1.SkillRevision
 // +kcc:required-from-proto
 type AgentRegistrySkillRevisionSpec struct {
-	// The project that this resource belongs to.
-	ProjectRef *refsv1beta1.ProjectRef `json:"projectRef"`
-
-	// The location of this resource.
-	Location *string `json:"location"`
-
-	// A reference to the projects/{project}/locations/{location}/skills/{skill} this resource belongs to.
-	// +kcc:guess
-	// SkillRef *AgentRegistrySkillRef `json:"skillRef,omitempty"`
+	// The AgentRegistrySkill this AgentRegistrySkillRevision is created under.
+	// +required
+	// +kubebuilder:validation:XValidation:rule="self == oldSelf",message="parentRef is immutable"
+	ParentRef *AgentRegistrySkillRef `json:"parentRef"`
 
 	// The AgentRegistrySkillRevision name. If not given, the metadata.name will be used.
 	ResourceID *string `json:"resourceID,omitempty"`

@@ -113,6 +113,19 @@
   8. Verified all unit tests and `apichecks` pass cleanly, and `./apis/agentregistry/generate.sh` is idempotent with zero diff.
 - **Impact**: Establishes initial direct KRM types, identity, CRD, and judgement queue for `AgentRegistrySkillRevision` ready for Greenfield Step 1b triage.
 
+### [2026-12-12] Greenfield Step 1b: Triage judgement queue and finalize direct KRM types and identity for AgentRegistrySkillRevision
+- **Context**: Triaging `apis/agentregistry/judgement_queue.yaml` and finalizing direct KRM types and identity for `AgentRegistrySkillRevision` under `agentregistry.cnrm.cloud.google.com/v1alpha1` (Issue #18069).
+- **Details**:
+  1. Resolved `identity-root-unknown`, `location-or-parent-ref`, and `parent-ref-guessed` by replacing separate `ProjectRef`, `Location`, and guessed `SkillRef` in `AgentRegistrySkillRevisionSpec` with a single required immutable `ParentRef *AgentRegistrySkillRef` (`+required`, `+kubebuilder:validation:XValidation:rule="self == oldSelf",message="parentRef is immutable"`).
+  2. Resolved `verify-resource-docs-link` by updating `+kcc:source:service-docs` to `https://cloud.google.com/gemini-enterprise-agent-platform/govern/agent-registry` and removing non-existent resource-docs URL and `+kcc:guess` annotation.
+  3. Resolved `reference-not-representable` on `.spec.gcsSource.uri` (Cloud Storage object URI `gs://{bucket}/{object}` is not representable as a typed KCC reference today, remains string).
+  4. Executed `./apis/agentregistry/generate.sh` to update CRD, deepcopy, and `agentregistryskillrevision_identity.generated.go`. `generate-identity` automatically recognizes `spec.parentRef` and normalizes the parent reference to populate project, location, and skill in the identity without guesswork.
+  5. Resolved `untriaged-bulk-generation` in `apis/agentregistry/judgement_queue.yaml`.
+  6. Re-recorded `tests/apichecks/testdata/exceptions/alpha-missingfields.txt` to replace `spec.location` and `spec.projectRef` with `spec.parentRef` for `agentregistryskillrevisions`.
+  7. Verified that `./apis/agentregistry/generate.sh` is idempotent with zero diff, and all tests pass cleanly (`tests/apichecks`, `pkg/gcpurls`, `apis/agentregistry/v1alpha1`, and `pkg/controller/direct/agentregistry`).
+- **Impact**: `AgentRegistrySkillRevision` KRM types, identity, and references are triaged, finalized, and ready for Greenfield Step 2 controller implementation.
+
+
 
 
 
