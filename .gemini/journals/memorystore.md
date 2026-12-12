@@ -61,6 +61,15 @@
   6. Generated aligned `_http_mock.log` files for both `memorystoretokenauthuser-minimal` and `memorystoretokenauthuser-maximal` fixtures.
   7. Confirmed 0-diff alignment with `TestGoldenLogAlignment` and full pass of `./dev/ci/presubmits/tests-e2e-fixtures-suite memorystore`.
 
+### [2026-12-12] MemorystoreAuthToken Greenfield Prepopulation (Step 1a)
+- **Context**: Prepopulating direct KRM types, identity, and judgement queue for `MemorystoreAuthToken` (Greenfield Step 1a).
+- **Findings & Actions**:
+  1. `AuthToken` proto RPCs in `google.cloud.memorystore.v1` use `AddAuthToken` and `DeleteAuthToken` (custom methods rather than standard AIP-133 `Create` / AIP-134 `Update`), causing `controllerbuilder generate-types` to flag it as suspected non-declarative / read-only.
+  2. Passed `--allow-non-declarative` to `generate-types` in `apis/memorystore/generate.sh` as directed by `prepopulate/SKILL.md`.
+  3. Prepopulated direct KRM types, IdentityV2, reference, CRD, and added `MemorystoreAuthToken` to `BLOCKED_KINDS` in `dev/tasks/build-release-bundle`.
+  4. Generated `apis/memorystore/judgement_queue.yaml` with open findings (`untriaged-bulk-generation`, `identity-not-in-cai`, `identity-root-unknown`, `location-or-parent-ref`, `parent-ref-guessed`) for Step 1b triage.
+
+
 
 
 
